@@ -68,6 +68,32 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(
 @media(max-width:760px){.topbar{align-items:flex-start;flex-direction:column;padding:13px 17px;gap:11px}.nav{gap:20px;flex-wrap:wrap}.nav a{padding:5px 0}.hero{min-height:400px;padding:52px 18px 50px}.hero:after{right:-2%;top:55%;font-size:58px}.hero:before{font-size:16px;letter-spacing:7px}.hero h1{font-size:clamp(42px,11vw,60px);max-width:560px;margin-left:auto;margin-right:auto}.hero-address{font-size:12px;line-height:1.5;padding:0 8px}main{padding:38px 12px 50px}.viewer-stage{min-height:0;padding:4px 0}.page-frame{width:min(88vw,390px);max-height:68vh}.controls{gap:8px}.control-btn{padding:12px 13px;min-height:44px}.speed-control{min-height:44px;padding:10px 12px}.music{align-items:flex-start;flex-direction:column}.music button{width:100%;min-height:46px}.store{grid-template-columns:1fr;margin-top:52px}.store-photo{min-height:300px;max-height:390px}.store-copy{padding:27px 22px}.store-directions{align-items:stretch;flex-direction:column}.store-qr{max-width:none;width:100%}.store-qr img{width:82px;height:82px}.section-title p br{display:none}.flyer-card{border-radius:16px;padding:13px 10px}.viewer-head{align-items:center}.viewer-head strong{font-size:11px}}
 @media(max-width:380px){.logo-mark{font-size:26px}.logo-text small{font-size:9px;letter-spacing:1.2px}.nav{gap:15px}.hero{min-height:390px}.holiday-tag{font-size:9px;letter-spacing:1.4px}.control-btn{font-size:12px;padding:10px 11px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Anteprima locale: nuova testata 3D e firma dell'autore */
+.hero.hero-art-section{display:block;min-height:0;padding:0 0 25px;background:linear-gradient(180deg,#0b3826 0%,#145638 100%);}
+.hero.hero-art-section:before,.hero.hero-art-section:after{display:none;}
+.hero-art-wrap{width:100%;max-width:1648px;margin:0 auto;overflow:hidden;box-shadow:0 18px 45px #061e1440;}
+.hero-art-picture{display:block;width:100%;}
+.hero-art-image{display:block;width:100%;height:auto;object-fit:contain;}
+.hero-action{display:flex;justify-content:center;padding:22px 16px 0;}
+.store{grid-template-columns:.92fr 1.08fr;}
+.store-visual{min-height:420px;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:35px 24px;color:#fff8e9;background:radial-gradient(circle at 50% 35%,#28764e 0,#15583a 48%,#0b3826 100%);}
+.store-visual:before,.store-visual:after{content:"✦";position:absolute;color:#e8c875;opacity:.5;font-size:58px;}
+.store-visual:before{left:10%;top:12%;}.store-visual:after{right:11%;bottom:12%;}
+.store-visual-glow{position:absolute;width:270px;height:270px;border-radius:50%;background:#e8c87518;filter:blur(8px);}
+.store-visual-icon{position:relative;font-size:clamp(72px,9vw,112px);line-height:1;margin-bottom:20px;filter:drop-shadow(0 10px 12px #061e1470);}
+.store-visual-kicker{position:relative;color:#f1d88f;font-size:12px;font-weight:900;letter-spacing:4px;}
+.store-visual-title{position:relative;margin-top:12px;font-family:Georgia,serif;font-size:clamp(34px,4vw,48px);font-weight:700;line-height:1.05;text-shadow:0 3px 14px #061e1470;}
+.store-visual-title em{color:#f1d88f;font-weight:400;}
+.store-visual-line{position:relative;width:76px;height:2px;background:#e8c875;margin:22px auto;}
+.store-visual-items{position:relative;font-size:10px;font-weight:800;letter-spacing:1.4px;color:#e6eadf;}
+footer{padding:30px 18px 24px;}
+.creator-credit{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:23px auto 0;padding:13px 22px;max-width:390px;border:1px solid #e8c87588;border-radius:14px;background:linear-gradient(120deg,#ffffff12,#e8c87516);box-shadow:0 8px 24px #061e1430;}
+.creator-credit span{font-size:9px;letter-spacing:2px;color:#e8d9ae;font-weight:800;}
+.creator-credit strong{font-family:Georgia,serif;font-size:23px;letter-spacing:1.8px;color:#f1d88f;text-shadow:0 2px 10px #0005;}
+.creator-credit small{font-size:10px;color:#e8d9ae;letter-spacing:1px;}
+@media(max-width:760px){.hero.hero-art-section{padding-bottom:18px;}.hero-art-wrap{max-width:520px;box-shadow:0 12px 30px #061e1440;}.hero-art-image{width:100%;height:auto;}.hero-action{padding-top:17px;}.store{grid-template-columns:1fr;}.store-visual{min-height:290px;padding:28px 18px;}.store-visual-icon{font-size:78px;margin-bottom:14px;}.store-visual-title{font-size:38px;}.creator-credit{gap:9px;padding:12px 14px;}.creator-credit strong{font-size:21px;}}
+
 </style>
 </head>
 <body>
@@ -75,20 +101,11 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(
   <a class="logo" href="#inizio" aria-label="A&O Bitonto, pagina iniziale"><span class="logo-mark">A&O</span><span class="logo-text"><b>Il meglio vicino a te</b><small>BITONTO · VIA CASTELLUCCI, 85</small></span></a>
   <nav class="nav" aria-label="Navigazione"><a href="#volantino">Volantino</a><a href="#negozio">Il punto vendita</a></nav>
 </header>
-<section class="hero" id="inizio">
-  <div class="hero-inner">
-    <div class="holiday-tag">✧ Buone feste · A&O Bitonto ✧</div>
-    <div class="kicker">A&O · Bitonto</div>
-    <h1>Le feste, più vicine.</h1>
-    <p>Le occasioni per la tua spesa, il calore delle feste e la voglia di stare insieme. Sfoglia il nostro volantino o vieni a trovarci!</p>
-    <div class="hero-address"><span class="address-pin" aria-hidden="true">⌖</span><span>VIA LUIGI CASTELLUCCI, 85 · 70032 BITONTO (BA)</span></div>
-    <a class="cta" href="#volantino">Sfoglia il volantino <span aria-hidden="true">→</span></a>
-    <div class="hero-highlights" aria-label="I servizi del punto vendita">
-      <div class="hero-highlight"><span class="highlight-icon" aria-hidden="true">✦</span><span><b>20 pagine</b><small>Il volantino completo</small></span></div>
-      <div class="hero-highlight"><span class="highlight-icon" aria-hidden="true">↻</span><span><b>Sfoglia come vuoi</b><small>Manuale o automatico</small></span></div>
-      <div class="hero-highlight"><span class="highlight-icon" aria-hidden="true">⌖</span><span><b>Siamo a Bitonto</b><small>Vieni a trovarci in negozio</small></span></div>
-    </div>
+<section class="hero hero-art-section" id="inizio">
+  <div class="hero-art-wrap">
+    <picture class="hero-art-picture"><source media="(max-width: 760px)" srcset="assets/ao-bitonto-hero-mobile.jpg"><img class="hero-art-image" src="assets/ao-bitonto-hero-desktop.jpg" alt="Illustrazione 3D del supermercato A&O Bitonto, con carrello della spesa e firma By Fortuno"></picture>
   </div>
+  <div class="hero-action"><a class="cta" href="#volantino">Sfoglia il volantino <span aria-hidden="true">→</span></a></div>
 </section>
 <main>
 <section id="volantino">
@@ -122,7 +139,14 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(
   </div>
 </section>
 <section class="store" id="negozio">
-  <div class="store-photo"><img src="assets/negozio-esterno-ingresso.jpeg" alt="Ingresso del supermercato A&O a Bitonto"></div>
+  <div class="store-visual" aria-label="A&O Bitonto, il meglio vicino a te">
+    <div class="store-visual-glow"></div>
+    <div class="store-visual-icon" aria-hidden="true">🛒</div>
+    <div class="store-visual-kicker">A&O · BITONTO</div>
+    <div class="store-visual-title">La tua spesa,<br><em>vicino a te.</em></div>
+    <div class="store-visual-line"></div>
+    <div class="store-visual-items">ALIMENTARI&nbsp; · &nbsp;FRESCHI&nbsp; · &nbsp;ORTOFRUTTA</div>
+  </div>
   <div class="store-copy">
     <div class="kicker">Sempre qui, vicino a te</div>
     <h2>Vieni a trovarci</h2>
@@ -138,7 +162,7 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(
   </div>
 </section>
 </main>
-<footer><b>✧ A&O · IL MEGLIO VICINO A TE ✧</b><br>Il punto vendita A&O di Bitonto · Via Luigi Castellucci, 85<br><small>70032 Bitonto (BA) · Buone feste e buona spesa!</small></footer>
+<footer><b>✧ A&O · IL MEGLIO VICINO A TE ✧</b><br>Il punto vendita A&O di Bitonto · Via Luigi Castellucci, 85<br><small>70032 Bitonto (BA) · Buone feste e buona spesa!</small><div class="creator-credit"><span>WEB DESIGN BY</span><strong>FORTUNO</strong><small>© 2026 · Tutti i diritti riservati</small></div></footer>
 <script>
 (() => {
  const total=20, img=document.getElementById('flyerPage'), frame=document.getElementById('pageFrame');
