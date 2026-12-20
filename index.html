@@ -94,6 +94,65 @@ footer{padding:30px 18px 24px;}
 .creator-credit small{font-size:10px;color:#e8d9ae;letter-spacing:1px;}
 @media(max-width:760px){.hero.hero-art-section{padding-bottom:18px;}.hero-art-wrap{max-width:520px;box-shadow:0 12px 30px #061e1440;}.hero-art-image{width:100%;height:auto;}.hero-action{padding-top:17px;}.store{grid-template-columns:1fr;}.store-visual{min-height:290px;padding:28px 18px;}.store-visual-icon{font-size:78px;margin-bottom:14px;}.store-visual-title{font-size:38px;}.creator-credit{gap:9px;padding:12px 14px;}.creator-credit strong{font-size:21px;}}
 
+
+/* === A&O: OFFERTA FLASH + ORARI FESTIVI === */
+.flash-holiday-wrap{max-width:1360px;margin:38px auto 46px;padding:0 22px;display:grid;grid-template-columns:minmax(0,1.9fr) minmax(280px,.78fr);gap:22px;align-items:stretch}
+.flash-card,.holiday-card{position:relative;overflow:hidden;border-radius:24px;box-shadow:0 18px 48px rgba(67,20,12,.16)}
+.flash-card{min-height:360px;padding:clamp(28px,3.5vw,48px);color:#fff;background:radial-gradient(circle at 85% 10%,rgba(255,209,94,.22),transparent 30%),linear-gradient(135deg,#3b0d0b,#8d1511 55%,#3c0908);border:2px solid #e8b75b}
+.flash-card:before{content:"";position:absolute;inset:5px;border:1px solid rgba(255,220,140,.55);border-radius:18px;pointer-events:none}
+.flash-card:after{content:"";position:absolute;inset:-2px;border-radius:24px;border:2px solid transparent;pointer-events:none;animation:flashGlow 3s ease-in-out infinite}
+@keyframes flashGlow{0%,100%{box-shadow:inset 0 0 10px rgba(255,205,90,.18),0 0 8px rgba(255,190,70,.2)}50%{box-shadow:inset 0 0 22px rgba(255,205,90,.35),0 0 22px rgba(255,190,70,.55)}}
+.flash-kicker{display:flex;align-items:center;justify-content:center;gap:12px;color:#ffe49a;text-transform:uppercase;letter-spacing:.11em;font-weight:900;font-size:clamp(24px,3.3vw,36px);text-align:center}
+.flash-kicker .bolt{font-size:1.35em;color:#ffdf4f;text-shadow:0 0 14px #ffbd38}
+.flash-intro{text-align:center;margin:18px auto 24px;max-width:680px;color:#fff4db;font-size:clamp(16px,1.7vw,20px)}
+.flash-countdown{display:flex;justify-content:center;gap:clamp(7px,1.5vw,14px);margin:22px auto 8px}
+.flash-time{min-width:0;flex:1;max-width:120px;padding:15px 8px;border-radius:13px;text-align:center;background:linear-gradient(180deg,#5b1110,#260708);border:1px solid #f5ce75;box-shadow:0 0 14px rgba(255,199,92,.18)}
+.flash-time strong{display:block;font-variant-numeric:tabular-nums;font-size:clamp(27px,3.3vw,40px);line-height:1.1;color:#fff}
+.flash-time span{display:block;margin-top:5px;font-size:11px;color:#f5dca9;text-transform:uppercase;letter-spacing:.06em}
+.flash-status{text-align:center;color:#ffe6a9;font-weight:900;font-size:clamp(17px,1.8vw,22px);margin-top:18px}
+.flash-products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:20px 0 18px}
+.flash-product{overflow:hidden;background:#fff8e9;color:#68130f;border-radius:15px;border:1px solid #eacb8b;box-shadow:0 5px 16px rgba(0,0,0,.18)}
+.flash-product img{display:block;width:100%;height:clamp(110px,13vw,165px);object-fit:cover}
+.flash-product b{display:block;text-align:center;padding:9px 5px 11px;font-size:clamp(14px,1.5vw,17px)}
+.flash-price-row{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;margin:15px 0 5px}
+.flash-price{font-size:clamp(42px,6vw,72px);line-height:1;font-weight:950;letter-spacing:-.05em;color:#ffdf50;text-shadow:0 2px 0 #8b2700,0 0 20px rgba(255,211,74,.5)}
+.flash-old{font-size:clamp(16px,2vw,22px);color:#fff0d4}
+.flash-old del{font-weight:800}
+.flash-validity{text-align:center;margin:14px 0 0;color:#ffe9bb;font-size:14px}
+.flash-card.is-live .flash-price{animation:pricePulse 1.8s ease-in-out infinite}
+@keyframes pricePulse{0%,100%{text-shadow:0 2px 0 #8b2700,0 0 12px rgba(255,211,74,.35)}50%{text-shadow:0 2px 0 #8b2700,0 0 27px rgba(255,211,74,.95)}}
+.holiday-card{background:linear-gradient(145deg,#fffdf7,#f7e9d2);border:1px solid #e5c88c;padding:22px;color:#2d2420}
+.holiday-title{margin:0 0 16px;text-align:center;color:#8f1712;font-size:clamp(21px,2.4vw,27px);font-weight:900}
+.holiday-row{display:grid;grid-template-columns:62px 1fr;gap:12px;align-items:center;padding:13px 0;border-top:1px solid #e4d3b5}
+.holiday-date{background:#a51b16;color:#fff;border-radius:11px;padding:8px 4px;text-align:center;font-weight:900;line-height:1.05}
+.holiday-date strong{display:block;font-size:25px}
+.holiday-date span{display:block;font-size:10px;text-transform:uppercase;margin-top:3px}
+.holiday-desc b{display:block;color:#8f1712;font-size:15px;margin-bottom:4px}
+.holiday-desc strong{display:block;color:#17602d;font-size:clamp(16px,1.8vw,20px);font-variant-numeric:tabular-nums}
+.holiday-desc small{display:block;color:#685d50;font-size:11px;margin-top:2px}
+@media(max-width:820px){
+ .flash-holiday-wrap{grid-template-columns:1fr;margin:24px auto 32px;padding:0 14px;gap:16px}
+ .flash-card,.holiday-card{border-radius:19px}
+ .flash-card{padding:25px 16px}
+ .flash-products{grid-template-columns:1fr;gap:13px;margin:22px auto 20px;max-width:520px}
+ .flash-product{display:flex;flex-direction:column;align-items:stretch}
+ .flash-product img{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;object-position:center;background:#2b100d;padding:4px}
+ .flash-product b{font-size:16px;padding:11px 8px 13px;letter-spacing:.08em}
+ .flash-price-row{gap:10px;flex-direction:column;text-align:center}
+ .flash-price{font-size:clamp(44px,11vw,64px)}
+ .holiday-card{padding:19px}
+ .holiday-row{grid-template-columns:58px 1fr}
+}
+@media(max-width:390px){
+ .flash-card{padding:22px 12px}
+ .flash-products{gap:11px}
+ .flash-product img{aspect-ratio:16/9}
+ .flash-product b{font-size:15px}
+ .flash-time{padding:10px 3px}
+ .flash-time span{font-size:9px}
+ .flash-time strong{font-size:22px}
+}
+
 </style>
 </head>
 <body>
@@ -106,6 +165,36 @@ footer{padding:30px 18px 24px;}
     <picture class="hero-art-picture"><source media="(max-width: 760px)" srcset="assets/ao-bitonto-hero-mobile.jpg"><img class="hero-art-image" src="assets/ao-bitonto-hero-desktop.jpg" alt="Illustrazione 3D del supermercato A&O Bitonto, con carrello della spesa e firma By Fortuno"></picture>
   </div>
   <div class="hero-action"><a class="cta" href="#volantino">Sfoglia il volantino <span aria-hidden="true">→</span></a></div>
+</section>
+
+<section class="flash-holiday-wrap" aria-label="Offerta flash e orari festivi">
+  <section class="flash-card" id="offertaFlash" aria-live="polite">
+    <div class="flash-kicker"><span class="bolt" aria-hidden="true">ϟ</span> Offerta Flash</div>
+    <p class="flash-intro" id="flashIntro">Una sorpresa speciale sta per arrivare. Torna a trovarci!</p>
+    <div class="flash-countdown" id="flashCountdown" aria-label="Conto alla rovescia">
+      <div class="flash-time"><strong id="flashDays">00</strong><span>Giorni</span></div>
+      <div class="flash-time"><strong id="flashHours">00</strong><span>Ore</span></div>
+      <div class="flash-time"><strong id="flashMinutes">00</strong><span>Minuti</span></div>
+      <div class="flash-time"><strong id="flashSeconds">00</strong><span>Secondi</span></div>
+    </div>
+    <div class="flash-status" id="flashStatus">La sorpresa sarà svelata alle 11:00</div>
+    <div class="flash-live-content" id="flashLiveContent" hidden>
+      <div class="flash-products">
+        <article class="flash-product"><img src="assets/offerta-flash/agnello-spalla.jpg" alt="Taglio di agnello: spalla"><b>SPALLA</b></article>
+        <article class="flash-product"><img src="assets/offerta-flash/agnello-costatine.jpg" alt="Taglio di agnello: costatine"><b>COSTATINE</b></article>
+        <article class="flash-product"><img src="assets/offerta-flash/agnello-coscia.jpg" alt="Taglio di agnello: coscia"><b>COSCIA</b></article>
+      </div>
+      <div class="flash-price-row"><div class="flash-price">23,90 €/kg</div><div class="flash-old">Invece di <del>28,90 €/kg</del></div></div>
+      <p class="flash-validity">Offerta valida fino a giovedì 24 dicembre alle ore 18:00.</p>
+    </div>
+  </section>
+  <aside class="holiday-card" aria-labelledby="holidayTitle">
+    <h2 class="holiday-title" id="holidayTitle">Aperture e orari festivi</h2>
+    <div class="holiday-row"><div class="holiday-date"><strong>24</strong><span>Dicembre</span></div><div class="holiday-desc"><b>Vigilia di Natale</b><strong>07:30 – 18:00</strong><small>Orario continuato</small></div></div>
+    <div class="holiday-row"><div class="holiday-date"><strong>27</strong><span>Dicembre</span></div><div class="holiday-desc"><b>Domenica · Apertura straordinaria</b><strong>07:30 – 13:30</strong></div></div>
+    <div class="holiday-row"><div class="holiday-date"><strong>31</strong><span>Dicembre</span></div><div class="holiday-desc"><b>Vigilia di Capodanno</b><strong>07:30 – 18:00</strong><small>Orario continuato</small></div></div>
+    <div class="holiday-row"><div class="holiday-date"><strong>3</strong><span>Gennaio</span></div><div class="holiday-desc"><b>Domenica · Apertura straordinaria</b><strong>07:30 – 13:30</strong></div></div>
+  </aside>
 </section>
 <main>
 <section id="volantino">
@@ -145,7 +234,7 @@ footer{padding:30px 18px 24px;}
     <div class="store-visual-kicker">A&O · BITONTO</div>
     <div class="store-visual-title">La tua spesa,<br><em>vicino a te.</em></div>
     <div class="store-visual-line"></div>
-    <div class="store-visual-items">ALIMENTARI&nbsp; · &nbsp;FRESCHI&nbsp; · &nbsp;ORTOFRUTTA</div>
+    <div class="store-visual-items">ALIMENTARI&nbsp; · &nbsp;FRESCHI&nbsp; · &nbsp;ORTOFRUTTA&nbsp; · &nbsp;SALUMERIA&nbsp; · &nbsp;MACELLERIA</div>
   </div>
   <div class="store-copy">
     <div class="kicker">Sempre qui, vicino a te</div>
@@ -256,6 +345,54 @@ footer{padding:30px 18px 24px;}
  frame.addEventListener('pointercancel',()=>pointerStart=null);
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&running)stop();});
 })();
+
+// Programmazione reale dell'Offerta Flash: orario italiano (UTC+1 a dicembre).
+(() => {
+  const start = new Date('2026-12-21T11:00:00+01:00').getTime();
+  const end = new Date('2026-12-24T18:00:00+01:00').getTime();
+  const card = document.getElementById('offertaFlash');
+  const intro = document.getElementById('flashIntro');
+  const countdown = document.getElementById('flashCountdown');
+  const status = document.getElementById('flashStatus');
+  const live = document.getElementById('flashLiveContent');
+  if (!card || !intro || !countdown || !status || !live) return;
+  const pad = n => String(n).padStart(2, '0');
+  let timer;
+  function tick() {
+    const now = Date.now();
+    if (now < start) {
+      const diff = start - now;
+      intro.hidden = false; live.hidden = true; card.classList.remove('is-live');
+      status.textContent = 'La sorpresa sarà svelata lunedì 21 dicembre alle 11:00';
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const sec = Math.floor((diff % 60000) / 1000);
+      ['flashDays','flashHours','flashMinutes','flashSeconds'].forEach((id,i) => {
+        document.getElementById(id).textContent = pad([d,h,m,sec][i]);
+      });
+      countdown.hidden = false;
+    } else if (now < end) {
+      intro.hidden = true; live.hidden = false; card.classList.add('is-live');
+      status.textContent = 'È arrivata la sorpresa: approfittane fino alla scadenza!';
+      const diff = end - now;
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const sec = Math.floor((diff % 60000) / 1000);
+      ['flashDays','flashHours','flashMinutes','flashSeconds'].forEach((id,i) => {
+        document.getElementById(id).textContent = pad([d,h,m,sec][i]);
+      });
+      countdown.hidden = false;
+    } else {
+      card.hidden = true;
+      clearInterval(timer);
+    }
+  }
+  tick();
+  timer = setInterval(tick, 1000);
+})();
+
 </script>
 </body>
 </html>
