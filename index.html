@@ -4,7 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#a3131b">
-<meta name="description" content="A&O Bitonto: sfoglia il volantino delle offerte, ascolta Natale Insieme e trova il punto vendita.">
+<meta name="description" content="Sfoglia il nuovo volantino A&O Bitonto: offerte dal 28 dicembre 2026 al 6 gennaio 2027. Scopri le occasioni e ascolta la nuova canzone.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="A&O Bitonto">
+<meta property="og:title" content="A&O Bitonto – Via Castellucci 85 – Nuovo volantino">
+<meta property="og:description" content="Punto vendita A&O di Via Castellucci 85, Bitonto. Sfoglia il volantino valido dal 28 dicembre 2026 al 6 gennaio 2027.">
+<meta property="og:url" content="https://aeo-bitonto.onrender.com/">
+<meta property="og:image" content="https://aeo-bitonto.onrender.com/assets/anteprima-whatsapp-28dic-6gen.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A&O Bitonto – Nuovo volantino 28 dicembre / 6 gennaio">
+<meta name="twitter:description" content="Sfoglia le nuove offerte A&O Bitonto.">
+<meta name="twitter:image" content="https://aeo-bitonto.onrender.com/assets/anteprima-whatsapp-28dic-6gen.jpg">
 <title>A&O Bitonto — Il meglio vicino a te</title>
 <style>
 :root{--red:#a3131b;--red2:#c91d2b;--green:#145638;--green2:#0b3826;--green3:#1d7049;--cream:#fffaf0;--gold:#e8c875;--ink:#262522;--muted:#706d66;--paper:#f7f3e9;--shadow:0 18px 50px #102d1d20}
@@ -168,7 +181,7 @@ footer{padding:30px 18px 24px;}
 </section>
 
 <section class="flash-holiday-wrap" aria-label="Offerta flash e orari festivi">
-  <section class="flash-card" id="offertaFlash" aria-live="polite">
+  <section class="flash-card" id="offertaFlash" aria-live="polite" hidden>
     <div class="flash-kicker"><span class="bolt" aria-hidden="true">ϟ</span> Offerta Flash</div>
     <p class="flash-intro" id="flashIntro">Una sorpresa speciale sta per arrivare. Torna a trovarci!</p>
     <div class="flash-countdown" id="flashCountdown" aria-label="Conto alla rovescia">
@@ -199,7 +212,8 @@ footer{padding:30px 18px 24px;}
 <main>
 <section id="volantino">
   <div class="section-title"><div class="kicker">Le occasioni da non perdere</div><h2>Il volantino A&O</h2><p>Gira le pagine una alla volta oppure avvia lo sfoglio automatico.<br>Puoi fermarlo e riprenderlo quando vuoi.</p></div>
-  <div class="flyer-card">
+  <p id="flyerScheduleNotice" class="viewer-foot" hidden></p>
+  <div class="flyer-card" id="flyerCard">
     <div class="viewer-head"><strong>VOLANTINO · DICEMBRE 2026</strong><span class="counter" id="counter" aria-live="polite">Pagina 1 di 20</span></div>
     <div class="zoom-tools" id="zoomTools" aria-label="Controlli zoom del volantino">
       <span>INGRANDIMENTO</span>
@@ -221,7 +235,7 @@ footer{padding:30px 18px 24px;}
     <div class="progress"><span id="progressBar"></span></div>
     <p class="viewer-foot">Dopo l'ultima pagina il volantino ricomincia dalla prima.</p>
   </div>
-  <div class="music">
+  <div class="music" id="musicSection">
     <div class="music-left"><div class="music-disc">♫</div><div><b>Natale Insieme</b><small>La canzone realizzata per A&O</small></div></div>
     <button id="musicToggle">♫ Ascolta la canzone</button>
     <audio id="music" src="assets/natale-insieme.mp3" preload="metadata" loop></audio>
@@ -254,12 +268,22 @@ footer{padding:30px 18px 24px;}
 <footer><b>✧ A&O · IL MEGLIO VICINO A TE ✧</b><br>Il punto vendita A&O di Bitonto · Via Luigi Castellucci, 85<br><small>70032 Bitonto (BA) · Buone feste e buona spesa!</small><div class="creator-credit"><span>WEB DESIGN BY</span><strong>FORTUNO</strong><small>© 2026 · Tutti i diritti riservati</small></div></footer>
 <script>
 (() => {
- const total=20, img=document.getElementById('flyerPage'), frame=document.getElementById('pageFrame');
+ let total=20, flyerPrefix='assets/flyer/';
+ const img=document.getElementById('flyerPage'), frame=document.getElementById('pageFrame');
  const counter=document.getElementById('counter'), bar=document.getElementById('progressBar');
  const autoBtn=document.getElementById('auto'), speed=document.getElementById('speed');
  const audio=document.getElementById('music'), musicBtn=document.getElementById('musicToggle');
  let current=1, timer=null, running=false, pointerStart=null, flipTimeout=null;
- const file=n=>`assets/flyer/page-${String(n).padStart(2,'0')}.jpg`;
+ const file=n=>`${flyerPrefix}page-${String(n).padStart(2,'0')}.jpg`;
+ window.AEOSetFlyer = function(prefix, pageCount, title){
+   stop(); total=pageCount; flyerPrefix=prefix; current=1;
+   img.src=file(1); document.getElementById('pageTurner').src=file(1);
+   img.alt='Pagina 1 del nuovo volantino A&O';
+   counter.textContent=`Pagina 1 di ${total}`; bar.style.width=`${100/total}%`;
+   document.querySelector('.viewer-head strong').textContent=title;
+ };
+ window.AEOStopFlyer = function(){ stop(); document.getElementById('flyerCard').hidden=true; document.getElementById('musicSection').hidden=true; };
+ window.AEOShowFlyer = function(){ document.getElementById('flyerCard').hidden=false; document.getElementById('musicSection').hidden=false; };
  // Zoom desktop: isolato dalla versione mobile e dai gesti di sfoglio.
  const stage=document.getElementById('viewerStage'), zoomLabel=document.getElementById('zoomReset');
  const desktopZoom=()=>window.matchMedia('(min-width: 761px)').matches;
@@ -348,6 +372,7 @@ footer{padding:30px 18px 24px;}
 
 // Programmazione reale dell'Offerta Flash: orario italiano (UTC+1 a dicembre).
 (() => {
+  const FLASH_ENABLED = false; // Sezione conservata per le prossime promozioni.
   const start = new Date('2026-12-21T11:00:00+01:00').getTime();
   const end = new Date('2026-12-24T18:00:00+01:00').getTime();
   const card = document.getElementById('offertaFlash');
@@ -356,6 +381,7 @@ footer{padding:30px 18px 24px;}
   const status = document.getElementById('flashStatus');
   const live = document.getElementById('flashLiveContent');
   if (!card || !intro || !countdown || !status || !live) return;
+  if (!FLASH_ENABLED) { card.hidden = true; return; }
   const pad = n => String(n).padStart(2, '0');
   let timer;
   function tick() {
@@ -393,6 +419,47 @@ footer{padding:30px 18px 24px;}
   timer = setInterval(tick, 1000);
 })();
 
+
+// Programmazione automatica del nuovo volantino e della nuova canzone (ora italiana).
+(() => {
+  const switchAt = new Date('2026-12-27T13:40:00+01:00').getTime();
+  const end = new Date('2027-01-06T23:59:59+01:00').getTime();
+  const notice = document.getElementById('flyerScheduleNotice');
+  const music = document.getElementById('music');
+  const musicButton = document.getElementById('musicToggle');
+  const musicTitle = document.querySelector('.music-left b');
+  const musicSubtitle = document.querySelector('.music-left small');
+  let state = '';
+  function update() {
+    const now = Date.now();
+    let next;
+    if (now < switchAt) next = 'current';
+    else if (now <= end) next = 'active';
+    else next = 'ended';
+    if (next === state) return;
+    state = next;
+    if (next === 'current') {
+      window.AEOShowFlyer(); notice.hidden = true;
+      // Il vecchio volantino resta visibile fino al 27 dicembre alle 13:39:59.
+      // Alle 13:40:00 avviene il passaggio diretto al nuovo volantino e alla nuova canzone.
+    } else if (next === 'active') {
+      window.AEOShowFlyer();
+      window.AEOSetFlyer('assets/flyer-20261228/', 16, 'VOLANTINO · 28 DICEMBRE 2026 – 6 GENNAIO 2027');
+      music.pause(); music.src = 'assets/che-bello-fare-la-spesa-da-ao.mp3'; music.load();
+      musicTitle.textContent = 'Che bello fare la spesa da A&O';
+      musicSubtitle.textContent = 'La nuova canzone A&O';
+      musicButton.textContent = '♫ Ascolta la canzone';
+      notice.hidden = true;
+    } else {
+      music.pause();
+      window.AEOStopFlyer();
+      notice.hidden = false;
+      notice.textContent = 'Questo volantino non è più in corso di validità. Torna presto per le nuove offerte A&O!';
+    }
+  }
+  update();
+  setInterval(update, 1000);
+})();
 </script>
 </body>
 </html>
